@@ -38,6 +38,12 @@ public class GameManager : MonoBehaviour
 
     public Slider slider;
 
+    public float tiempo = 20f;
+    public float tiempoPorDiana = 3f;
+    public TMP_Text textoTiempo;
+    public GameObject botonFuego;
+    private bool partidaTerminada = false;
+
     private void Start()
     {
         textoBalas.text = "Balas: " + contadorBalas.ToString();
@@ -47,6 +53,15 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (partidaTerminada) return;
+
+        tiempo -= Time.deltaTime;
+        if (tiempo <= 0f)
+        {
+            tiempo = 0f;
+            TerminarPartida();
+        }
+        textoTiempo.text = Mathf.CeilToInt(tiempo).ToString();
         if (Input.GetKey(KeyCode.W))
         {
             cruceta.Translate(Vector3.up * velocidadCruceta * Time.deltaTime, Space.World);
@@ -84,6 +99,7 @@ public class GameManager : MonoBehaviour
 
     public void Disparar()
     {
+        if (partidaTerminada) return;
         GameObject instancia = Instantiate(prefabBala, puntoDisparo.position, puntoDisparo.rotation);
         Vector3 direccion = (cruceta.position - puntoDisparo.position).normalized;
         Rigidbody rb = instancia.GetComponent<Rigidbody>();
@@ -94,6 +110,7 @@ public class GameManager : MonoBehaviour
 
     public void GenerarDiana()
     {
+        if (partidaTerminada) return;
         Vector3 posicion = centroDianas.position + new Vector3(
         Random.Range(-limiteX, limiteX),
         Random.Range(-limiteY, limiteY),
@@ -104,19 +121,32 @@ public class GameManager : MonoBehaviour
 
     public void ContarDiana()
     {
+        if (partidaTerminada) return;
+        tiempo += tiempoPorDiana;
         dianasAcertadas++;
         textoDianas.text = "Dianas: " + dianasAcertadas.ToString();
     }
 
     public void EmpezarCarga()
     {
+        if (partidaTerminada) return;
         velocidadDisparo = potenciaMinima;
         estaCargado = true;
     }
 
     public void TerminarCarga()
     {
+        if (partidaTerminada) return;
         estaCargado = false;
         Disparar();
+    }
+
+    private void TerminarPartida()
+    {
+        partidaTerminada = true;
+        estaCargado = false;
+        botonFuego.SetActive(false);
+        cruceta.gameObject.SetActive(false);
+        Destroy(dianaActual);
     }
 }

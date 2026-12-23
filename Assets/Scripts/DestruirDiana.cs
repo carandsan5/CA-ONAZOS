@@ -23,8 +23,6 @@ public class DestruirDiana : MonoBehaviour
                 Destroy(gameObject);
                 gameManager.ContarDiana();
             }
-        }
-        
+        } 
     }
-
 }
