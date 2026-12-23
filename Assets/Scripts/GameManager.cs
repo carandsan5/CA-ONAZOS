@@ -17,7 +17,12 @@ public class GameManager : MonoBehaviour
     public float velocidadDisparo = 5f;
 
     public GameObject prefabDiana;
-    public Transform[] posiciones;
+    //public Transform[] posiciones;
+
+    public Transform centroDianas;
+    public float limiteX = 4f;
+    public float limiteY = 2f;
+    private GameObject dianaActual;
 
     private int contadorBalas = 0;
     public TMP_Text textoBalas;
@@ -37,6 +42,7 @@ public class GameManager : MonoBehaviour
     {
         textoBalas.text = "Balas: " + contadorBalas.ToString();
         textoDianas.text = "Dianas: " + dianasAcertadas.ToString();
+        GenerarDiana();
     }
 
     private void Update()
@@ -88,9 +94,12 @@ public class GameManager : MonoBehaviour
 
     public void GenerarDiana()
     {
-        int indice = Random.Range(0, posiciones.Length);
-        Transform posicionElegida = posiciones[indice];
-        Instantiate(prefabDiana, posicionElegida.position, posicionElegida.rotation);
+        Vector3 posicion = centroDianas.position + new Vector3(
+        Random.Range(-limiteX, limiteX),
+        Random.Range(-limiteY, limiteY),
+        0f);
+
+        dianaActual = Instantiate(prefabDiana, posicion, prefabDiana.transform.rotation);
     }
 
     public void ContarDiana()
