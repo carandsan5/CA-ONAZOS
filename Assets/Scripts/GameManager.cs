@@ -43,6 +43,8 @@ public class GameManager : MonoBehaviour
     public TMP_Text textoTiempo;
     public GameObject botonFuego;
     private bool partidaTerminada = false;
+    public GameObject panelResultados;
+    public TMP_Text textoResultados;
 
     private void Start()
     {
@@ -148,5 +150,28 @@ public class GameManager : MonoBehaviour
         botonFuego.SetActive(false);
         cruceta.gameObject.SetActive(false);
         Destroy(dianaActual);
+        MostrarResultados();
+    }
+
+    private void MostrarResultados()
+    {
+        float precision = 0f;
+        if (contadorBalas > 0)
+        {
+            precision = (float)dianasAcertadas / contadorBalas * 100f;
+        }
+
+        string resultado = "DERROTA";
+        if (dianasAcertadas > 10 && precision > 50f)
+        {
+            resultado = "¡VICTORIA!";
+        }
+
+        textoResultados.text = resultado +
+            "\nBalas: " + contadorBalas +
+            "\nDianas: " + dianasAcertadas +
+            "\nPrecisión: " + precision.ToString("F1") + " %";
+
+        panelResultados.SetActive(true);
     }
 }
